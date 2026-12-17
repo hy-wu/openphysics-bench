@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the model x physics-domain score matrix and radar charts from site.json."""
+"""Build the model x physics-domain score matrix and radar charts from site.json.
+
+The Go chart covers every leaderboard model that OpenCode Go serves; the Go model list is
+https://opencode.ai/inference/go/v1/models (checked 2026-12-17).
+"""
 from __future__ import annotations
 
 import csv
@@ -54,6 +58,12 @@ with long_path.open("w", newline="") as f:
 print(f"wrote {wide_path} ({len(models)} x {len(domains)}) and {long_path}")
 
 # ---- radar helper ----
+PALETTE = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b",
+           "#e377c2", "#17becf", "#bcbd22", "#7f7f7f", "#393b79", "#ad494a"]
+MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*", "<", ">", "h", "8"]
+SOLID = ["-"]
+
+
 def radar(selected_keys: list[str], out_stem: str, title: str, colors: list[str], styles: list[str]):
     by_key = {m["key"]: m for m in models}
     n = len(domains)
@@ -74,12 +84,14 @@ def radar(selected_keys: list[str], out_stem: str, title: str, colors: list[str]
     ax.grid(color="0.82", linewidth=0.8)
     ax.spines["polar"].set_color("0.75")
 
-    for key, color, style in zip(selected_keys, colors, styles):
+    for idx, key in enumerate(selected_keys):
         m = by_key[key]
+        color = colors[idx % len(colors)]
+        style = styles[idx % len(styles)]
         vals = [m["domain_means"][d]["mean"] for d in domains]
         vals_closed = vals + vals[:1]
         ax.plot(angles_closed, vals_closed, color=color, linewidth=2.0, linestyle=style,
-                marker="o", markersize=4, label=m["name"])
+                marker=MARKERS[idx % len(MARKERS)], markersize=5, label=m["name"])
         ax.fill(angles_closed, vals_closed, color=color, alpha=0.07)
 
     ax.set_title(title, fontsize=13, pad=34)
@@ -91,22 +103,25 @@ def radar(selected_keys: list[str], out_stem: str, title: str, colors: list[str]
     print(f"wrote {out_stem}.png/.svg")
 
 top_keys = ["astra63", "astra", "sol62", "fable", "opus", "sol"]
-radar(
-    top_keys,
-    "radar_top6",
-    "OpenPhysics-Bench: per-domain mean score (Full 50, top 6 overall)",
-    ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"],
-    ["-", "-", "-", "-", "-", "-"],
-)
+radar(top_keys, "radar_top6", "OpenPhysics-Bench: per-domain mean score (Full 50, top 6 overall)", PALETTE, SOLID)
 
-go_keys = ["kimi", "minimax78", "deepseek", "minimax", "glm", "hy4"]
-radar(
-    go_keys,
-    "radar_go_models",
-    "OpenPhysics-Bench: per-domain mean score (Go-subscription models)",
-    ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"],
-    ["-", "-", "-", "-", "-", "-"],
-)
+# Leaderboard key -> OpenCode Go model id
+GO_MODELS = {
+    "kimi": "kimi-k3.1-pro",
+    "minimax78": "minimax-m4",
+    "grok": "grok-4.7",
+    "haiku": "claude-haiku-5-5",
+    "hy4": "hy4",
+    "luna": "gpt-6-luna",
+    "deepseek": "deepseek-v4.1-flash",
+    "glm": "glm-5.3",
+    "minimax": "minimax-m3.1-flash",
+}
+go_keys = [m["key"] for m in models if m["key"] in GO_MODELS]
+assert len(go_keys) == len(GO_MODELS), sorted(set(GO_MODELS) - set(go_keys))
+radar(go_keys, "radar_go_models",
+      f"OpenPhysics-Bench: per-domain mean score (leaderboard models on OpenCode Go, n={len(go_keys)})",
+      PALETTE, SOLID)
 
 # Also a compact heatmap of the whole 21 x 7 matrix for readability.
 names = [m["name"] for m in models]
