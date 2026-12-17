@@ -1,0 +1,22 @@
+model_key,model,provider,harness,effort,mean_full,mean_lite,cost_per_task_usd,cost_per_task_lite_usd,Quantum information & codes,Condensed matter & statistical physics,"Packings, foams & spherical geometry",Classical dynamics & mathematical physics,"Fluids, plasmas & gravitation","Atomic, optical & field theory",Formal proofs (Lean 4)
+astra63,GPT-6.3 Astra,OpenAI,Codex CLI 0.177.3,persistent,54.51,64.76,97.15,93.4,55.57,55.34,37.55,43.42,35.24,63.45,100.0
+astra,GPT-6.2 Astra,OpenAI,Codex CLI,max,50.9,63.24,84.92,75.34,52.73,49.1,27.33,43.42,30.54,63.04,100.0
+sol62,GPT-6.2 Sol,OpenAI,Codex CLI,max,46.81,59.68,28.72,24.29,50.26,40.64,21.62,42.4,30.53,60.6,89.71
+fable,Fable 5.2,Anthropic,Claude Code,max,45.89,57.45,81.85,74.88,50.78,32.37,24.53,41.68,30.17,58.56,90.0
+opus,Opus 5.5,Anthropic,Claude Code,max,41.99,53.32,45.45,49.66,44.98,30.76,25.08,40.75,30.13,48.86,79.71
+sol,GPT-6.1 Sol,OpenAI,Codex CLI,max,41.81,52.8,19.36,17.15,42.1,36.54,19.93,42.02,30.45,42.04,89.81
+neon,Gemini 4 Neon,Google DeepMind,Antigravity CLI,xhigh,41.36,58.39,24.24,24.24,48.24,40.22,19.28,22.54,30.18,43.78,89.71
+terra,GPT-6.1 Terra,OpenAI,Codex CLI,max,38.65,49.49,31.55,25.41,35.26,35.73,15.29,39.78,30.23,40.71,89.71
+sonnet,Sonnet 5.5,Anthropic,Claude Code,max,36.95,45.32,25.88,26.96,34.3,31.57,23.41,35.79,30.15,36.55,79.71
+carbon,Gemini 4 Carbon,Google DeepMind,Antigravity CLI,high,35.22,49.61,13.67,12.31,37.92,31.46,16.39,26.29,30.13,22.43,89.71
+hydrogen,Gemini 4 Hydrogen,Google DeepMind,Antigravity CLI,xhigh,31.83,41.48,17.18,17.92,35.09,31.62,17.76,17.2,23.13,24.23,79.43
+kimi,Kimi K3.1 Pro,Moonshot AI,Claude Code,max,27.09,33.89,83.43,76.93,31.28,27.87,14.14,29.59,18.08,12.56,52.38
+minimax78,MiniMax M4,MiniMax,Claude Code,max,26.57,33.29,17.23,16.27,31.09,26.79,14.46,24.36,25.29,11.22,50.29
+grok,Grok 4.7,xAI,Grok Build,xhigh,24.72,31.13,80.06,87.23,28.82,28.51,14.24,26.13,23.55,14.12,32.38
+haiku,Haiku 5.5,Anthropic,Claude Code,max,22.81,29.29,16.44,16.77,27.09,28.84,14.87,23.32,17.4,8.29,32.67
+hy4,Hy4,Tencent,Claude Code,high,21.27,26.28,7.52,7.03,24.61,28.01,15.1,23.04,20.1,10.58,20.51
+luna,GPT-6 Luna,OpenAI,Codex CLI,max,20.74,24.87,1.93,1.76,23.77,27.79,12.53,22.62,13.93,7.5,31.31
+deepseek,DeepSeek V4.1 Flash,DeepSeek,Codex CLI,max,20.73,23.11,1.84,1.88,19.87,26.67,13.04,25.73,15.58,12.11,32.38
+glm,GLM 5.3,Zhipu AI,Claude Code,max,19.15,21.4,59.11,68.95,18.59,25.63,13.07,20.08,18.98,7.87,30.3
+minimax,MiniMax M3.1 Flash,MiniMax,Claude Code,max,17.83,23.99,3.29,3.49,25.7,25.82,11.05,17.27,9.45,5.96,15.14
+nemotron,Nemotron 3 Ultra,NVIDIA,Claude Code,full thinking,6.09,7.84,53.8,48.59,4.34,21.2,1.59,7.22,6.08,0.61,0.0
